@@ -4,7 +4,7 @@
     "type": "library",
     "homepage": "https://github.com/phpnomad/core",
     "readme": "README.md",
-    "version": "2.1.0",
+    "version": "2.1.1",
     "license": "MIT",
     "minimum-stability": "dev",
     "prefer-stable": true,
