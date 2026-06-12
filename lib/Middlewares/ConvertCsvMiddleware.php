@@ -28,10 +28,16 @@ class ConvertCsvMiddleware implements Middleware
     public function process(Request $request): void
     {
         $fieldCsv = $request->getParam($this->fieldToReplace);
-        $fields = Arr::filter(
-            explode($this->delimiter, $fieldCsv),
-            fn(string $field) => in_array($field, $this->validFields)
-        );
+
+        // An absent or empty param converts to an empty list — same result
+        // the explode()+filter pipeline always produced, but without the
+        // PHP 8.1+ explode(null) deprecation.
+        $fields = is_string($fieldCsv) && $fieldCsv !== ''
+            ? Arr::filter(
+                explode($this->delimiter, $fieldCsv),
+                fn(string $field) => in_array($field, $this->validFields)
+            )
+            : [];
 
         $request->setParam($this->fieldToReplace, $fields);
     }
